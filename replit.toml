@@ -1,0 +1,17 @@
+[run]
+command = "npm run dev"
+
+[deployment]
+build = "npm run build"
+run = "node dist/minimal-index.js"
+deploymentTarget = "autoscale"
+
+[[ports]]
+localPort = 5000
+externalPort = 80
+
+[nix]
+channel = "stable-24_05"
+
+[env]
+NODE_ENV = "production"
